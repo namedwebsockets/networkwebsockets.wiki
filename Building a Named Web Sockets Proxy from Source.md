@@ -1,4 +1,4 @@
-You can build and run a Named WebSockets Proxy from the latest source files contained in this repository with the following instructions:
+You can build and run a [Named WebSockets Proxy](https://github.com/namedwebsockets/namedwebsockets) from the latest source files contained in this repository with the following instructions:
 
 1. [Install go](http://golang.org/doc/install).
 

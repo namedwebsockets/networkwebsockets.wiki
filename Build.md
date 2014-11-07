@@ -1,0 +1,21 @@
+## Build a Named Web Sockets Proxy from Source
+
+You can build and run a Named WebSockets Proxy from the latest source files contained in this repository with the following instructions:
+
+1. [Install go](http://golang.org/doc/install).
+
+2. Download the necessary repository and all library dependencies using the following `go get` command:
+
+        go get github.com/namedwebsockets/cmd/namedwebsockets
+
+3. Locate and change directory to this newly downloaded repository:
+
+        cd `go list -f '{{.Dir}}' github.com/namedwebsockets/cmd/namedwebsockets`
+
+4. Now you can run your Named WebSockets Proxy with:
+
+        go run run.go
+
+At this point your Named WebSockets Proxy should be up and ready for usage at `localhost:9009`!
+
+You can now start using your Named WebSockets Proxy via any of the [Named WebSocket Proxy Interfaces](https://github.com/namedwebsockets/namedwebsockets/blob/master/README.md#named-websocket-interfaces) described in the project [README](https://github.com/namedwebsockets/namedwebsockets/blob/master/README.md) file.

@@ -119,7 +119,7 @@ TLS-SRP has a number of benefits that make it ideal for use in our solution:
 * A by-product of the SRP Authentication process is the exchange of public-key information between peers. Thus we can generate and use per-session unique public keys to establish authenticated and encrypted TLS sessions for each peer connection.
 * A third-party can not intercept the 'password' (i.e. the _channel name_) or the TLS key data during the TLS-SRP setup process thus making it robust against common network attacks.
 
-To establish a TLS-SRP based session between _channel peers_, the _Service Proxy_ must request the service's URL endpoint as derived from the originally advertised DNS-SD record (e.g. `wss://10.32.2.28:62451`). The _Service Proxy_ must then use a base64-encoded version of the bcrypt hash provided in the DNS-SD `TXT` record as the SRP 'username' and it must also use the known _channel name_ as the SRP 'password'.
+To establish a TLS-SRP based session between _channel peers_, the _Service Proxy_ must request the service's URL endpoint as derived from the originally advertised DNS-SD record (e.g. `wss://OtherPC.local.:62451`). The _Service Proxy_ must then use a base64-encoded version of the bcrypt hash provided in the DNS-SD `TXT` record as the SRP 'username' and it must also use the known _channel name_ as the SRP 'password'.
 
 If _both_ parties usernames and passwords are identical then the SRP authentication process will complete successfully and a TLS session can be established between the two peers. These two peers can now communicate freely with each other over an encrypted channel that is secure against any kind of network attack.
 

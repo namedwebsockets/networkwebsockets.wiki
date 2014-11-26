@@ -127,6 +127,6 @@ If _both_ parties usernames and passwords are identical then the SRP authenticat
 
 Our solution makes it possible to advertise, discover and connect service peers in a network without third-parties being able to join the channel or intercept any communication between peers within a channel.
 
-The process described above to secure network service discovery could also be applied to _any other_ mDNS/DNS-SD based service type in the future.
+DNS-SSD, as described on this page, is currently implemented and working in the [Named Web Sockets Proxy](https://github.com/namedwebsockets/namedwebsockets) project. The process described above could also theoretically be applied to any other mDNS/DNS-SD based service types in the future.
 
 If you have any questions on anything discussed on this page please [file an issue](https://github.com/namedwebsockets/namedwebsockets/issues) against the main project and we can discuss further!

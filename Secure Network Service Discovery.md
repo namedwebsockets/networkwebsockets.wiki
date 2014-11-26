@@ -5,7 +5,7 @@ Named Web Sockets allow web pages and applications to create ad-hoc, full-duplex
 A Named Web Socket Proxy thus performs three functions: 
 
 * to broadcast its own _channel peers_ for a given _channel name_ across the network, 
-* to discover other _channel peers_ for known _channel names_ in the network, and;
+* to discover other _channel peers_ that match its own known _channel names_ in the network, and;
 * to establish communication channels between its own channel peers and other channel peers with the same _channel name_ so they can communicate directly with each other.
 
 The result of running these functions is the creation of a _web of communication channels_ between _matching channel peers_ on the local network. 

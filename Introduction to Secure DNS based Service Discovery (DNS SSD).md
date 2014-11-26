@@ -35,7 +35,7 @@ When _advertising a channel peer_ the requirements for a _Service Proxy_ are tha
 * The _channel name_ of the _channel peer_ must not be shared in [cleartext](https://simple.wikipedia.org/wiki/Cleartext) at any time over the network during the service advertisement process.
 * Channel peers should be advertised in such a way that does not let uninvited third-party peers discover the identity of a channel (the _channel name_) if they are not actively searching the network for the same _channel name_ themselves.
 * Channel peers should be advertised in such a way that does not let an uninvited third-party peer connect to an _advertised services URL endpoint_ without first establishing that the remote peer is authorized to connect.
-* Any information sent in a service advertisement must be resistant to [rainbow-table attack](https://en.wikipedia.org/wiki/Rainbow_table), [brute-force attacks](https://en.wikipedia.org/wiki/Brute-force_attack) and [replay attack](https://en.wikipedia.org/wiki/Replay_attack) to prevent unauthorized third-parties from gaming the system.
+* Any information sent in a service advertisement must be resistant to [rainbow-table attack](https://en.wikipedia.org/wiki/Rainbow_table), [brute-force attack](https://en.wikipedia.org/wiki/Brute-force_attack) and [replay attack](https://en.wikipedia.org/wiki/Replay_attack) to prevent unauthorized third-parties from gaming the system.
 
 When _discovering a channel peer_ the requirements for the _Service Proxy_ are that:
 

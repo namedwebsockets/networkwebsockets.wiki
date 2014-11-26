@@ -2,7 +2,7 @@
 
 Named Web Sockets allow web pages and applications to create ad-hoc, full-duplex _broadcast channels_, based on Web Sockets, across the local network by requesting the same _channel name_.
 
-A Named Web Socket Proxy thus performs three functions: 
+A Named Web Socket Proxy, which can be generalized as a _Service Proxy_ for the sake of this document, thus performs three functions: 
 
 * to broadcast its own _channel peers_ for a given _channel name_ across the network, 
 * to discover other _channel peers_ that match its own known _channel names_ in the network, and;
@@ -10,9 +10,11 @@ A Named Web Socket Proxy thus performs three functions:
 
 The result of running these functions is the creation of a _web of communication channels_ between _matching channel peers_ on the local network. 
 
-The Named Web Sockets proxy performs the functions defined above and bridges the peer communication channels in to a broadcast structure based on any matching channel names used by different channel peers.
+The Named Web Sockets proxy performs the functions defined above and creates broadcast communication channels by matching channel peers that are requesting the same channel name with each other.
 
-You can read more about the Named Web Sockets project on the [project home page](#).
+You can read more about generally about the Named Web Sockets project on the [project home page](https://github.com/namedwebsockets/namedwebsockets).
+
+This page discusses the challenges faced in communicating over an untrusted local network and the solution we came up with to secure each of the functions described above for a _Service Proxy_.
 
 ### The problem
 

@@ -14,7 +14,7 @@ The Named Web Sockets proxy performs the functions defined above and creates bro
 
 You can read more about generally about the Named Web Sockets project on the [project home page](https://github.com/namedwebsockets/namedwebsockets).
 
-This page discusses the challenges faced in communicating over an untrusted local network and the solution we came up with to secure each of the functions described above for a _Service Proxy_.
+This page discusses the challenges faced in communicating over an untrusted local network and the solution we came up with to secure each function described above against a number of common network attack scenarios.
 
 ### The problem
 

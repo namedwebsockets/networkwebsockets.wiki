@@ -8,4 +8,4 @@ When a remote Named Web Sockets Proxy detects a new `network` on the multicast D
 
 These processes repeats on all Named Web Socket Proxies whenever they receive a previously unseen 'ping' or 'pong' Named Web Socket advertisement broadcast.
 
-[@TODO: Include details of encryption at service discovery level (bcrypt-based service identifiers) and service communication level (TLS-SRP)]
+To learn more about the service discovery security and encryption that Named Web Sockets uses [click here](https://github.com/namedwebsockets/namedwebsockets/wiki/Introduction-to-Secure-DNS-based-Service-Discovery-\(DNS-SSD\)).

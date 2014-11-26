@@ -24,7 +24,7 @@ Without robust security challenges or encryption it is possible for any third-pa
 
 We thus wanted to find a way to enable channel peers to both advertise themselves and discover each other securely, preventing third-party peers from eavesdropping or joining channels they are not invited to. In addition to this we wanted to find a mechanism to establish mutual identity establishment between channel peers to ensure they are not a potentially malicious third-party trying to opportunistically connect to an advertised network service's communications channel.
 
-The solution we came up with to this problem is called '_Secure Local Network Service Discovery_' and is introduced in detail in the following sections.
+The solution we came up with to this problem is called 'Secure DNS-based Service Discovery' (DNS-SSD) and is introduced in detail in the following sections.
 
 ### The requirements
 

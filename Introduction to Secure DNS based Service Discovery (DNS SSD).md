@@ -46,7 +46,7 @@ When _discovering a channel peer_ the requirements for the _Service Proxy_ are t
 And finally, when _establishing a communication channel_ between peers the requirements for the _Service Proxy_ are that:
 
 * It must mutually authenticate with the other channel peer, ensuring that both peers know the original _channel name_ and are therefore authorised to connect with each other.
-* To encrypt the subsequent communications channel between the two matching channel peers for the lifetime of the communication (using e.g. public-key cryptography).
+* It must encrypt all communications channels between matching channel peers for the lifetime of the communications (using e.g. public-key cryptography).
 
 ### Our solution
 
@@ -58,7 +58,7 @@ When a new _channel peer_ is to be advertised in the network, we generate a _uni
 
 There are a number of reasons we use bcrypt to generate this _channel hash_. Firstly, we can use any 'salt' we like when creating the bcrypt hash therefore making the resulting _channel hash_ resistant to rainbow-table attacks. Secondly, the Blowfish algorithm - which underlies the bcrypt hashing process - is computationally expensive which makes bcrypt much more resistant than other hashing algorithms against brute-force attacks.
 
-For an example _channel name_ called `myservice` and With our generated _unique peer id_ (e.g. `8206439217616170221`) and a base64-encoded version of our generated _channel hash_ (e.g. `JDJhJDEyJE0zdWYyMW54MVlrek5KSzlvQnAuemUva0xGblZJTHl2L3RuZ2YubGJMeUVDRjU0UVBpbC5P`) we create a standard DNS-SD service advertisement (in this case with a Named Web Socket DNS service type of `_nws._tcp.local.`). We then advertise this DNS-SD data toward the standard network multicast address and port as follows:
+For an example _channel name_ called `myservice` and with a randomly generated _unique peer id_ (e.g. `8206439217616170221`) and a base64-encoded version of our generated _channel hash_ (e.g. `JDJhJDEyJE0zdWYyMW54MVlrek5KSzlvQnAuemUva0xGblZJTHl2L3RuZ2YubGJMeUVDRjU0UVBpbC5P`) we create a standard DNS-SD service advertisement (in this case with a Named Web Socket DNS service type of `_nws._tcp.local.`). We then advertise this DNS-SD data toward the standard network multicast address and port as follows:
 
 ```bash
 _nws._tcp.local.	10	IN	PTR	8206439217616170221._nws._tcp.local.
@@ -70,7 +70,7 @@ MacBook.local.	10	IN	AAAA	fe80::c62c:3ff:fe3d:609
 
 Other _Service Proxies_ in the network are then able to discover this service by searching for DNS-SD records with the target service type `_nws._tcp.local.`.
 
-Another peer now wishes to connect with this first peer. They must create a new advertisement from the same _channel name_ as the first peer (i.e. `myservice`). Its _Service Proxy_ will then generate its own _unique peer id_ (e.g. `2942498593785408789`) and its own base64-encoded value of a _channel hash_ (e.g. `JDJhJDEyJFhWSkxPbXFTN01MRjZPUFBjamR3Ti5ua2R3aXgxVTA3bHpOTGJyVFp2eno0eWViRUpSWnFP`). Then this _Service Proxy_ advertises this _channel peer_ with the DNS-SD service advertisement toward the standard multicast DNS address and port as follows:
+Another peer now wishes to connect with this first peer. They must create a new advertisement from the same _channel name_ as the first peer (i.e. `myservice`). Its _Service Proxy_ will then generate its own random _unique peer id_ (e.g. `2942498593785408789`) and its own base64-encoded value of a _channel hash_ (e.g. `JDJhJDEyJFhWSkxPbXFTN01MRjZPUFBjamR3Ti5ua2R3aXgxVTA3bHpOTGJyVFp2eno0eWViRUpSWnFP`). Then this _Service Proxy_ advertises this _channel peer_ with the DNS-SD service advertisement toward the standard multicast DNS address and port as follows:
 
 ```bash
 _nws._tcp.local.	10	IN	PTR	2942498593785408789._nws._tcp.local.

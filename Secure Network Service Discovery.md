@@ -18,7 +18,7 @@ This page discusses the challenges faced in communicating over an untrusted loca
 
 ### The problem
 
-While it is relatively easy to both discover and establish Web Socket connections between different channel peers in a local network using existing protocols, the established mechanisms do not require any security challenge for a peer to join a channel with a given channel name. Additionally, existing protocols do not provide any transport-level security or encryption for communication channels advertisement by channel peers.
+While it is relatively easy to both discover and establish Web Socket connections between different channel peers in a local network using existing service discovery protocols, the established mechanisms do not require any security challenge for a peer to join a channel with a given channel name. Additionally, existing protocols do not provide any transport-level security or encryption for communication channels advertisement by channel peers.
 
 Without robust security challenges or encryption it is possible for any third-party to launch a [Man-in-the-Middle attack](https://en.wikipedia.org/wiki/Man-in-the-middle_attack) (MITM) against any channel name or channel peer operating within the local network. A third-party node can listen for any service advertisement broadcasts on the local network and subsequently join any channel name they wish to as an uninvited, and possibly malicious, third-party channel peer.
 

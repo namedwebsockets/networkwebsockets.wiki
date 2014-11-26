@@ -80,13 +80,13 @@ OtherPC.local.	10	IN	AAAA	fe80::7aca:39ff:feb4:42c1
 2942498593785408789._nws._tcp.local. 10	IN TXT	"hash=JDJhJDEyJFhWSkxPbXFTN01MRjZPUFBjamR3Ti5ua2R3aXgxVTA3bHpOTGJyVFp2eno0eWViRUpSWnFP"
 ```
 
-With two peers now advertising themselves via DNS-SD in the local network we can now discover these peers from different hosts. The next section describes how we resolve these secure advertisements back to _channel names_ in order to match and establish communication channels between peers.
+With two peers now advertising themselves via DNS-SD in the local network we can now discover these peers from different hosts. The next section describes how we resolve these secure advertisements back to _channel names_ with is then used to establish communication channels between matching channel peers (described in the subsequent section).
 
 #### Secure network service discovery
 
-To discover matching peers a _Service Proxy_ must listen for secure DNS-SD service advertisement on the standard multicast DNS address and port.
+To discover matching peers a _Service Proxy_ must listen for secure DNS-SD service advertisements on the standard multicast DNS address and port.
 
-In the case of Named Web Sockets, we are interested only in processing services with a type of `_nws._tcp.local.`. When we discover one of these DNS-SD records we will then attempt to resolve it to one of our own known _channel names_ (which we can only know because we are also advertising a peer with that _channel name_ to the network).
+In the case of Named Web Sockets, we are interested only in discovering services with a DNS-SD type of `_nws._tcp.local.`. When we discover one of these DNS-SD records we will then attempt to resolve it against one of our own known _channel names_. We have a set of known channel names because we are also advertising _channel peers_ with certain _channel names_ to the network.
 
 A first _Service Proxy_ discovers a matching DNS-SD record and then parses the data in its associated DNS `TXT` record to obtain the value of the `hash` parameter contained therein. The _Service Proxy_ then base64-decodes this value to obtain the original bcrypt hash value for this advertised _channel peer_.
 

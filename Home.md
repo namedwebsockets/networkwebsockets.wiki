@@ -1,4 +1,7 @@
-Welcome to the namedwebsockets wiki!
+Welcome to the Network Web Sockets wiki!
 
-* [Build a Named Web Sockets Proxy from Source](https://github.com/namedwebsockets/namedwebsockets/wiki/Building-a-Named-Web-Sockets-Proxy-from-Source)
-* [Discovery and Service Advertisement Info](https://github.com/namedwebsockets/namedwebsockets/wiki/Named-Web-Socket-Discovery-and-Service-Advertisement)
+## Contents
+
+* [Build a Network Web Socket Proxy from Source](https://github.com/namedwebsockets/networkwebsockets/wiki/Building-a-Network-Web-Socket-Proxy-from-Source)
+* [General Discovery and Service Advertisement Info](https://github.com/namedwebsockets/networkwebsockets/wiki/Network-Web-Socket-Proxy-Discovery-&-Service-Advertisement)
+* [Introduction to Secure DNS-based Service Discovery \(DNS-SSD\)](https://github.com/namedwebsockets/networkwebsockets/wiki/Introduction-to-Secure-DNS-based-Service-Discovery-\(DNS-SSD\)) as used in the Network Web Sockets project.

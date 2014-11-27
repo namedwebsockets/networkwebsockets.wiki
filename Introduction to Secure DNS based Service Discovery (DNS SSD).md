@@ -125,7 +125,7 @@ If _both_ parties usernames and passwords are identical during the SRP authentic
 
 ### Conclusion
 
-Our solution makes it possible to advertise, discover and connect service peers in a network without third-parties being able to join the channel or intercept any communication between authorized peers within a channel on the network.
+Our solution makes it possible to advertise, discover and connect service peers in a network without third-parties being able to join the channel or intercept any communication between authorized peers within a channel on the network unless they know or can guess the _channel name_ that is shared between the peers.
 
 The solution described on this page is only as secure as the _channel name_ used by both peers. Thus it is recommended that peers choose and share a suitably pseudo-random _channel name_ to use to establish communications (e.g. a 64 character random series of numbers, letters and symbols).
 

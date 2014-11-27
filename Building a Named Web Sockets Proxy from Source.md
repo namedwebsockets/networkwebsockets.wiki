@@ -16,4 +16,4 @@ You can build and run a [Network Web Socket Proxy](https://github.com/namedwebso
 
 At this point a Network Web Socket Proxy should be up and ready for usage at `localhost:9009`.
 
-You can now start using your Network Web Socket Proxy via any of the [Network Web Socket Proxy Interfaces](https://github.com/namedwebsockets/networkwebsockets/blob/master/README.md#network-websocket-interfaces) described in the project [README](https://github.com/namedwebsockets/networkwebsockets/blob/master/README.md) file.
+You can now start using your Network Web Socket Proxy via any of the [Network Web Socket Proxy Interfaces](https://github.com/namedwebsockets/networkwebsockets/blob/master/README.md#network-web-socket-interfaces) described in the project [README](https://github.com/namedwebsockets/networkwebsockets/blob/master/README.md) file.

@@ -10,9 +10,9 @@ You can build and run a [Network Web Socket Proxy](https://github.com/namedwebso
 
         cd `go list -f '{{.Dir}}' github.com/namedwebsockets/cmd/networkwebsockets`
 
-4. Now you can run a Network Web Socket Proxy with:
+4. Now you can run a Network Web Socket Proxy with an optional `port` argument (on which to bind the localhost Network Web Socket Creator. Default is `9009`):
 
-        go run run.go
+        go run run.go -port=9009
 
 At this point a Network Web Socket Proxy should be up and ready for usage at `localhost:9009`.
 

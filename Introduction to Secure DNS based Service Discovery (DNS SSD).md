@@ -58,7 +58,7 @@ When a new _channel peer_ is to be advertised in the network, we generate a _uni
 
 There are a number of reasons we use bcrypt to generate this _channel hash_. Firstly, we can use any 'salt' we like when creating the bcrypt hash therefore making the resulting _channel hash_ resistant to rainbow-table attacks. Secondly, the Blowfish algorithm - which underlies the bcrypt hashing process - is computationally expensive which makes bcrypt much more resistant than other hashing algorithms against brute-force attacks.
 
-For an example _channel name_ called `myservice` and with a randomly generated _unique peer id_ (e.g. `8206439217616170221`) and a base64-encoded version of our generated _channel hash_ (e.g. `JDJhJDEyJE0zdWYyMW54MVlrek5KSzlvQnAuemUva0xGblZJTHl2L3RuZ2YubGJMeUVDRjU0UVBpbC5P`) we create a standard DNS-SD service advertisement (in this case with a Named Web Socket DNS service type of `_nws._tcp.local.`). We then advertise this DNS-SD data toward the standard network multicast address and port as follows:
+For an example _channel name_ called `myservice` and with a randomly generated _unique peer id_ (e.g. `8206439217616170221`) and a base64-encoded version of a bcrypt-generated _channel hash_ for `myservice` (e.g. `JDJhJDEyJE0zdWYyMW54MVlrek5KSzlvQnAuemUva0xGblZJTHl2L3RuZ2YubGJMeUVDRjU0UVBpbC5P`) we create a standard DNS-SD service advertisement (in this example with a DNS-SD service type of `_nws._tcp.local.`). We then advertise this DNS-SD data toward the standard network multicast address and port as follows:
 
 ```bash
 _nws._tcp.local.	10	IN	PTR	8206439217616170221._nws._tcp.local.
@@ -68,9 +68,9 @@ MacBook.local.	10	IN	AAAA	fe80::c62c:3ff:fe3d:609
 8206439217616170221._nws._tcp.local. 10	IN TXT	"hash=JDJhJDEyJE0zdWYyMW54MVlrek5KSzlvQnAuemUva0xGblZJTHl2L3RuZ2YubGJMeUVDRjU0UVBpbC5P"
 ```
 
-Other _Service Proxies_ in the network are then able to discover this service by searching for DNS-SD records with the target service type `_nws._tcp.local.`.
+Other _Service Proxies_ in the network are then able to discover this service by searching for DNS-SD records with the target service type `_nws._tcp.local.` according to the standard procedure defined for DNS-SD.
 
-Another peer now wishes to connect with this first peer. They must create a new advertisement from the same _channel name_ as the first peer (i.e. `myservice`). Its _Service Proxy_ will then generate its own random _unique peer id_ (e.g. `2942498593785408789`) and its own base64-encoded value of a _channel hash_ (e.g. `JDJhJDEyJFhWSkxPbXFTN01MRjZPUFBjamR3Ti5ua2R3aXgxVTA3bHpOTGJyVFp2eno0eWViRUpSWnFP`). Then this _Service Proxy_ advertises this _channel peer_ with the DNS-SD service advertisement toward the standard multicast DNS address and port as follows:
+Another peer now wishes to connect with this first peer. The requirement for these peers to connect is for them to use the same _channel name_ (i.e. `myservice`). The second peer's _Service Proxy_ will then generate its own random _unique peer id_ (e.g. `2942498593785408789`) and its own base64-encoded version of a bcrypt-generated _channel hash_ for `myservice` (e.g. `JDJhJDEyJFhWSkxPbXFTN01MRjZPUFBjamR3Ti5ua2R3aXgxVTA3bHpOTGJyVFp2eno0eWViRUpSWnFP`). Then this _Service Proxy_ advertises this _channel peer_ with the DNS-SD service advertisement toward the standard multicast DNS address and port as follows:
 
 ```bash
 _nws._tcp.local.	10	IN	PTR	2942498593785408789._nws._tcp.local.
@@ -80,53 +80,55 @@ OtherPC.local.	10	IN	AAAA	fe80::7aca:39ff:feb4:42c1
 2942498593785408789._nws._tcp.local. 10	IN TXT	"hash=JDJhJDEyJFhWSkxPbXFTN01MRjZPUFBjamR3Ti5ua2R3aXgxVTA3bHpOTGJyVFp2eno0eWViRUpSWnFP"
 ```
 
-With two peers now advertising themselves via DNS-SD in the local network we can now discover these peers from different hosts. The next section describes how we resolve these secure advertisements back to _channel names_ with is then used to establish communication channels between matching channel peers (described in the subsequent section).
+With two peers now advertising themselves via mDNS/DNS-SD within the local network we can now discover these peers from each _Service Proxy_ host. The next section describes how we resolve these secure DNS-SD advertisements back to _channel names_ which is required before they can then establish communication channels between themselves (described in the subsequent section).
 
 #### Secure network service discovery
 
 To discover matching peers a _Service Proxy_ must listen for secure DNS-SD service advertisements on the standard multicast DNS address and port.
 
-In the case of Network Web Sockets, we are interested only in discovering services with a DNS-SD type of `_nws._tcp.local.`. When we discover one of these DNS-SD records we will then attempt to resolve it against one of our own known _channel names_. We have a set of known channel names because we are also advertising _channel peers_ with certain _channel names_ to the network.
+In the case of Network Web Sockets, we are interested only in discovering services with a DNS-SD service type of `_nws._tcp.local.`. When we discover one of these DNS-SD advertisements (collectively known as the _DNS-SD records_) we will then attempt to resolve it against one of our own known _channel names_. The _Service Proxy_ has a set of known _channel names_ because it is advertising _channel peers_ with certain _channel names_ to the network itself.
 
-A first _Service Proxy_ discovers a matching DNS-SD record and then parses the data in its associated DNS `TXT` record to obtain the value of the `hash` parameter contained therein. The _Service Proxy_ then base64-decodes this value to obtain the original bcrypt hash value for this advertised _channel peer_.
+A first _Service Proxy_ discovers a matching DNS-SD record and then parses the data in its associated DNS `TXT` record to obtain the value of the `hash` parameter contained therein. The _Service Proxy_ then base64-decodes this value to obtain the original bcrypt hash value provided by the advertised _channel peer_.
 
-The _Service Proxy_ then attempts to match this base64-decoded hash against its own known _channel names_. Assuming that this _Service Proxy_ has a peer that it is advertising on `myservice` then comparing the bcrypt-hash value to this string will result in a positive match to the bcrypt value being made.
+The _Service Proxy_ then attempts to match this base64-decoded hash against its own known _channel names_ using the standard bcrypt matching process. Assuming that this _Service Proxy_ has a peer that it is advertising on `myservice` then comparing the bcrypt-hash value to this string will result in a positive bcrypt key/hash match being made.
 
-We are thus calculating an answer to the following question (in pseudo-code):
+At this stage we are thus calculating the answer to the following question (written in pseudo-code):
 
 ```javascript
 does service_name('myservice') match bcrypt_hash('JDJhJDEyJFhWSkxPbXFTN01MRjZPUFBjamR3Ti5ua2R3aXgxVTA3bHpOTGJyVFp2eno0eWViRUpSWnFP')?
 ```
 
-which will, in this example, resolve as `true`. 
+which will, in this example, resolve as `true` according to the standard bcrypt key/hash matching process. 
 
-This DNS-SD record, having now been matched against a known _channel name_ by the _Service Proxy_, can now be used to establish a communications channel between the matching local and remote _channel peers_ as described in the next section.
+This DNS-SD record, having now been matched against a known _channel name_ by the _Service Proxy_, can now be used to establish a communications channel between the matching local and remote _channel peers_ (described in the next section).
 
-If the result of the question above had been `false` then the _Service Proxy_ must move on to its next known _channel name_ and continue to try to resolve the bcrypt-hash against all known _channel names_. If no match is found for any known _channel name_, then the _Service Proxy_ must ignore this DNS-SD record.
+If the result of the question above had been `false` then the _Service Proxy_ must move on to its next known _channel name_ and continue to try to resolve the DNS record's bcrypt-hash value against all of its known _channel names_. If no match is found for any of its known _channel names_ then the _Service Proxy_ must ignore this DNS-SD record.
 
 #### Secure communications channel establishment between channel peers
 
-Securing only the advertisement and discovery parts of our system would mean that an attacker could simply bypass the need to resolve DNS-SD records to _channel names_ it knows and simply establish a connection to the service using information available in the DNS-SD record.
+Securing only the advertisement and discovery parts of our system would mean that an attacker could simply bypass the need to resolve DNS-SD records to _channel names_ it knows and proceed directly to establishing a connection with the advertised service using addressing information available within the DNS-SD record.
 
-Therefore we must also implement a connection authentication system at the service's URL endpoint (as advertised in the DNS-SD record) to ensure that only authorized peers (i.e. peers that know the _channel name_) can establish connections to each other.
+Therefore we must also implement a connection authentication system at each service's URL endpoint (as advertised in the DNS-SD record) to ensure that only authorized peers (i.e. peers that can prove they know the _channel name_) can establish connections with each other.
 
 For this purpose we use a [password-authenticated key agreement](https://en.wikipedia.org/wiki/Password-authenticated_key_agreement) protocol called [TLS-SRP](https://en.wikipedia.org/wiki/TLS-SRP).
 
 TLS-SRP has a number of benefits that make it ideal for use in our solution:
 
-* It does not rely on Certification Authorities to be able to establish TLS sessions between peers - something which is highly valuable in a dynamic environment such as a local network.
-* It requires mutual authentication to ensure **both parties** know the password (i.e. the _channel name_). If either party does not know the _channel name_ of the discovered service then a TLS session simply cannot be established. This makes the security at the communication channel establishment time equal to the security used in the service discovery process described in the previous section with both processes being 'keyed' on a known, shared _channel name_.
-* A by-product of the SRP Authentication process is the exchange of public-key information between peers. Thus we can generate and use per-session unique public keys to establish authenticated and encrypted TLS sessions for each peer connection.
-* A third-party can not intercept the 'password' (i.e. the _channel name_) or the TLS key data during the TLS-SRP setup process thus making it robust against common network attacks.
+* It does not rely on Certification Authorities to be able to establish TLS sessions between peers - something which is highly valuable in a dynamic environment such as a local network and avoids users needing to generate and maintain TLS keys themselves.
+* It requires _mutual_ authentication of **both parties** to ensure they both know the 'password' (i.e. the _channel name_). If either party does not know the _channel name_ of the discovered service then a TLS session can not be established between the peers. This makes the security at the communication channel equal to the security used in the service discovery process described in the previous section with both processes being 'keyed' on the same known, shared _channel name_.
+* A by-product of the SRP Authentication process is the exchange of public-key information between peers. Thus we can generate and use per-session unique public keys to establish authenticated and encrypted TLS sessions for each peer connection as a result of the SRP authentication process.
+* A third-party can not intercept the 'password' (i.e. the _channel name_) or the TLS key data during the TLS-SRP setup process making it robust against common network phishing attacks.
 
-To establish a TLS-SRP based session between _channel peers_, the _Service Proxy_ must request the service's URL endpoint as derived from the originally advertised DNS-SD record (e.g. `wss://OtherPC.local.:62451`). The _Service Proxy_ must then use a base64-encoded version of the bcrypt hash provided in the DNS-SD `TXT` record as the SRP 'username' and it must also use the known _channel name_ as the SRP 'password'.
+To establish a TLS-SRP based session between _channel peers_, a _Service Proxy_ will request the a DNS-SSD service's URL endpoint as derived from the originally advertised DNS-SD record (e.g. `wss://OtherPC.local.:62451`). This _Service Proxy_ must then provide the base64-encoded version of the bcrypthash originally provided in that DNS-SD `TXT` record as the SRP 'username'. It must then use the known _channel name_ (as confirmed during the discovery step described in the previous section) as the SRP 'password'.
 
-If _both_ parties usernames and passwords are identical then the SRP authentication process will complete successfully and a TLS session can be established between the two peers. These two peers can now communicate freely with each other over an encrypted channel that is secure against any kind of network attack.
+If _both_ parties usernames and passwords are identical during the SRP authentication handshake then they will establish a TLS session between themselves based on information derived during this handshake. These two peers can now communicate freely with each other over an encrypted TLS channel that is known to be secure against any kind of network attack.
 
 ### Conclusion
 
-Our solution makes it possible to advertise, discover and connect service peers in a network without third-parties being able to join the channel or intercept any communication between peers within a channel.
+Our solution makes it possible to advertise, discover and connect service peers in a network without third-parties being able to join the channel or intercept any communication between authorized peers within a channel on the network.
 
-DNS-SSD, as described on this page, is currently implemented and working in the [Network Web Sockets Proxy](https://github.com/namedwebsockets/namedwebsockets) project. The process described above could also theoretically be applied to any other mDNS/DNS-SD based service types in the future.
+The solution described on this page is only as secure as the _channel name_ used by both peers. Thus it is recommended that peers choose and share a suitably pseudo-random _channel name_ to use to establish communications (e.g. a 64 character random series of numbers, letters and symbols).
+
+DNS-SSD, as described on this page, is currently implemented and has been shown to work in the [Network Web Sockets Proxy](https://github.com/namedwebsockets/namedwebsockets) project. The process described above could also theoretically be applied to any other mDNS/DNS-SD service in the future.
 
 If you have any questions on anything discussed on this page please [file an issue](https://github.com/namedwebsockets/namedwebsockets/issues) against the main project and we can discuss further!

@@ -1,4 +1,4 @@
-You can build and run a [Named WebSockets Proxy](https://github.com/namedwebsockets/namedwebsockets) from the latest source files contained in this repository with the following instructions:
+You can build and run a [Network Web Socket Proxy](https://github.com/namedwebsockets/networkwebsockets) from the latest source files contained in this repository with the following instructions:
 
 1. [Install go](http://golang.org/doc/install).
 
@@ -10,10 +10,10 @@ You can build and run a [Named WebSockets Proxy](https://github.com/namedwebsock
 
         cd `go list -f '{{.Dir}}' github.com/namedwebsockets/cmd/namedwebsockets`
 
-4. Now you can run your Named WebSockets Proxy with:
+4. Now you can run a Network Web Socket Proxy with:
 
         go run run.go
 
-At this point your Named WebSockets Proxy should be up and ready for usage at `localhost:9009`!
+At this point a Network Web Socket Proxy should be up and ready for usage at `localhost:9009`.
 
-You can now start using your Named WebSockets Proxy via any of the [Named WebSocket Proxy Interfaces](https://github.com/namedwebsockets/namedwebsockets/blob/master/README.md#named-websocket-interfaces) described in the project [README](https://github.com/namedwebsockets/namedwebsockets/blob/master/README.md) file.
+You can now start using your Network Web Socket Proxy via any of the [Network Web Socket Proxy Interfaces](https://github.com/namedwebsockets/networkwebsockets/blob/master/README.md#network-websocket-interfaces) described in the project [README](https://github.com/namedwebsockets/networkwebsockets/blob/master/README.md) file.

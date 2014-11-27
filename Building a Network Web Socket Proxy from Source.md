@@ -4,11 +4,11 @@ You can build and run a [Network Web Socket Proxy](https://github.com/namedwebso
 
 2. Download the necessary repository and all library dependencies using the following `go get` command:
 
-        go get github.com/namedwebsockets/cmd/namedwebsockets
+        go get github.com/namedwebsockets/cmd/networkwebsockets
 
 3. Locate and change directory to this newly downloaded repository:
 
-        cd `go list -f '{{.Dir}}' github.com/namedwebsockets/cmd/namedwebsockets`
+        cd `go list -f '{{.Dir}}' github.com/namedwebsockets/cmd/networkwebsockets`
 
 4. Now you can run a Network Web Socket Proxy with:
 

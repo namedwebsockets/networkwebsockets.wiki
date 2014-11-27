@@ -1,8 +1,8 @@
 ### Introduction
 
-Named Web Sockets allow web pages and applications to create ad-hoc, full-duplex _broadcast channels_, based on Web Sockets, across the local network by requesting the same _channel name_.
+Network Web Sockets allow web pages and applications to create ad-hoc, full-duplex _broadcast channels_, based on Web Sockets, across the local network by requesting the same _channel name_.
 
-A Named Web Socket Proxy, which can be generalized as a _Service Proxy_ for the sake of this document, thus performs three functions: 
+A Named Web Socket Proxy, which is called a _Service Proxy_ in this document, thus performs three functions: 
 
 * to broadcast its own _channel peers_ for a given _channel name_ across the network, 
 * to discover other _channel peers_ that match its own known _channel names_ in the network, and;
@@ -10,9 +10,9 @@ A Named Web Socket Proxy, which can be generalized as a _Service Proxy_ for the 
 
 The result of running these functions is the creation of a _web of communication channels_ between _matching channel peers_ on the local network. 
 
-The Named Web Sockets proxy performs the functions defined above and creates broadcast communication channels by matching channel peers that are requesting the same channel name with each other.
+The Network Web Sockets Proxy performs the functions defined above and creates broadcast communication channels by matching channel peers that are requesting the same channel name with each other.
 
-You can read more about generally about the Named Web Sockets project on the [project home page](https://github.com/namedwebsockets/namedwebsockets).
+You can read more generally about the Network Web Sockets project on the [project home page](https://github.com/namedwebsockets/namedwebsockets).
 
 This page discusses the challenges faced in communicating over an untrusted local network and the solution we came up with to secure each function described above against a number of common network attack scenarios.
 
@@ -28,7 +28,7 @@ The solution we came up with to this problem is called 'Secure DNS-based Service
 
 ### The requirements
 
-The requirements for 'Secure Local Network Service Discovery' can be split between the different functions of a _Service Proxy_ (e.g. a 'Named Web Sockets Proxy') as defined in the 'Introduction' section above.
+The requirements for 'Secure Local Network Service Discovery' can be split between the different functions of a _Service Proxy_ (e.g. a 'Network Web Sockets Proxy') as defined in the 'Introduction' section above.
 
 When _advertising a channel peer_ the requirements for a _Service Proxy_ are that:
 
@@ -86,7 +86,7 @@ With two peers now advertising themselves via DNS-SD in the local network we can
 
 To discover matching peers a _Service Proxy_ must listen for secure DNS-SD service advertisements on the standard multicast DNS address and port.
 
-In the case of Named Web Sockets, we are interested only in discovering services with a DNS-SD type of `_nws._tcp.local.`. When we discover one of these DNS-SD records we will then attempt to resolve it against one of our own known _channel names_. We have a set of known channel names because we are also advertising _channel peers_ with certain _channel names_ to the network.
+In the case of Network Web Sockets, we are interested only in discovering services with a DNS-SD type of `_nws._tcp.local.`. When we discover one of these DNS-SD records we will then attempt to resolve it against one of our own known _channel names_. We have a set of known channel names because we are also advertising _channel peers_ with certain _channel names_ to the network.
 
 A first _Service Proxy_ discovers a matching DNS-SD record and then parses the data in its associated DNS `TXT` record to obtain the value of the `hash` parameter contained therein. The _Service Proxy_ then base64-decodes this value to obtain the original bcrypt hash value for this advertised _channel peer_.
 
@@ -127,6 +127,6 @@ If _both_ parties usernames and passwords are identical then the SRP authenticat
 
 Our solution makes it possible to advertise, discover and connect service peers in a network without third-parties being able to join the channel or intercept any communication between peers within a channel.
 
-DNS-SSD, as described on this page, is currently implemented and working in the [Named Web Sockets Proxy](https://github.com/namedwebsockets/namedwebsockets) project. The process described above could also theoretically be applied to any other mDNS/DNS-SD based service types in the future.
+DNS-SSD, as described on this page, is currently implemented and working in the [Network Web Sockets Proxy](https://github.com/namedwebsockets/namedwebsockets) project. The process described above could also theoretically be applied to any other mDNS/DNS-SD based service types in the future.
 
 If you have any questions on anything discussed on this page please [file an issue](https://github.com/namedwebsockets/namedwebsockets/issues) against the main project and we can discuss further!

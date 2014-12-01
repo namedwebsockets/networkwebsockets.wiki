@@ -95,7 +95,7 @@ The _Service Proxy_ then attempts to match this base64-decoded hash against its 
 At this stage we are thus calculating the answer to the following question (written in pseudo-code):
 
 ```javascript
-does service_name('myservice') match bcrypt_hash('JDJhJDEyJFhWSkxPbXFTN01MRjZPUFBjamR3Ti5ua2R3aXgxVTA3bHpOTGJyVFp2eno0eWViRUpSWnFP')?
+does service_name('myservice') match bcrypt_hash(base64_decode('JDJhJDEyJFhWSkxPbXFTN01MRjZPUFBjamR3Ti5ua2R3aXgxVTA3bHpOTGJyVFp2eno0eWViRUpSWnFP'))?
 ```
 
 which will, in this example, resolve as `true` according to the standard bcrypt key/hash matching process. 
